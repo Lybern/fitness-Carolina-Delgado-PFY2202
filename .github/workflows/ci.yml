@@ -1,0 +1,48 @@
+name: Integración Continua (Lint, Unitarias y E2E)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  calidad-y-pruebas:
+    name: ESLint, Jest (Cobertura), Build y Cypress E2E
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Ejecutar análisis estático (ESLint)
+        run: npm run lint
+
+      - name: Ejecutar pruebas unitarias e integración con cobertura (Jest + RTL + MSW)
+        run: npm run test:coverage
+
+      - name: Compilar aplicación para producción (Vite)
+        run: npm run build
+
+      - name: Verificar e instalar binario de Cypress
+        run: npx cypress install
+
+      - name: Ejecutar pruebas End-to-End (Cypress)
+        run: xvfb-run --auto-servernum npm run cy:run:servidor
+
+      - name: Subir capturas de Cypress en caso de fallo
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore
