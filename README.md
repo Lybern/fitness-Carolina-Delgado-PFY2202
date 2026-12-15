@@ -28,6 +28,9 @@ El código fuente separa los elementos visuales reutilizables (átomos y molécu
 
 ```text
 fitness-Carolina-Delgado-PFY2202/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                          # Pipeline CI (ESLint, Jest, Build y Cypress)
 ├── .vscode/
 │   └── settings.json                       # Auto-corrección ESLint al guardar
 ├── cypress/
@@ -80,6 +83,8 @@ fitness-Carolina-Delgado-PFY2202/
 │   │   ├── env.js                          # Variables de entorno equivalentes a Vite
 │   │   ├── render.jsx                      # Helper renderizar con MemoryRouter y ApolloProvider
 │   │   └── setup.js                        # Matchers jest-dom y ciclo de vida de MSW
+│   ├── utils/                              # Recursos y helpers de presentación
+│   │   └── imagenesEntrenamiento.js        # Fotografías temáticas por categoría fitness
 │   ├── App.jsx                             # Layout responsivo y definición de rutas
 │   ├── App.test.jsx                        # Pruebas integradas de navegación y flujos completos
 │   ├── index.css                           # Directivas de Tailwind CSS y estilos base
@@ -134,10 +139,10 @@ fitness-Carolina-Delgado-PFY2202/
 
 | Métrica | Cobertura alcanzada |
 | :--- | ---: |
-| Sentencias (`Stmts`) | **99,54 %** |
+| Sentencias (`Stmts`) | **99,55 %** |
 | Funciones (`Funcs`) | **100,00 %** |
-| Líneas (`Lines`) | **99,53 %** |
-| Ramas (`Branch`) | **93,26 %** |
+| Líneas (`Lines`) | **99,54 %** |
+| Ramas (`Branch`) | **92,92 %** |
 
 ### 2. Pruebas End-to-End (Cypress)
 Suite en `cypress/e2e/fitness-tracker.cy.js` con **5 pruebas E2E independientes** basadas en selectores `data-testid`:

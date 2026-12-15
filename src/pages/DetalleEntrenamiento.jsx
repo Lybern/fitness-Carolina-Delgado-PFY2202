@@ -8,6 +8,7 @@ import EstadoCarga from '../components/molecules/EstadoCarga';
 import AlertaError from '../components/molecules/AlertaError';
 import TarjetaEjercicio from '../components/molecules/TarjetaEjercicio';
 import ResumenProgreso from '../components/molecules/ResumenProgreso';
+import { obtenerImagenEntrenamiento } from '../utils/imagenesEntrenamiento';
 
 // ---------------------------------------------------------------------------
 // Página: Detalle y Seguimiento de Entrenamiento (GraphQL).
@@ -166,29 +167,43 @@ export default function DetalleEntrenamiento() {
 
       {!loading && !error && entrenamiento && (
         <div className="flex flex-col gap-6">
-          <div className="bg-slate-900 text-white rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <Insignia texto={entrenamiento.categoria} tipo={entrenamiento.categoria} />
-              <Insignia texto={entrenamiento.nivel} tipo={entrenamiento.nivel} />
-              <span className="bg-white/15 text-white text-xs font-bold px-3 py-0.5 rounded-full">
-                Duración: {entrenamiento.duracion}
-              </span>
-              <span
-                data-testid="detalle-calorias-totales"
-                className="bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold px-3 py-0.5 rounded-full"
-              >
-                {entrenamiento.caloriasQuemadas} kcal estimadas
-              </span>
+          {/* Banner Hero del entrenamiento con fotografía panorámica de fondo */}
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="relative h-48 sm:h-56 bg-slate-950 overflow-hidden">
+              <img
+                src={obtenerImagenEntrenamiento(entrenamiento.categoria)}
+                alt={`Vista de entrenamiento ${entrenamiento.titulo}`}
+                className="w-full h-full object-cover opacity-70"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/50 to-transparent flex flex-col justify-end p-6 text-white gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Insignia
+                    texto={entrenamiento.categoria}
+                    tipo={entrenamiento.categoria}
+                  />
+                  <Insignia texto={entrenamiento.nivel} tipo={entrenamiento.nivel} />
+                  <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-0.5 rounded-full">
+                    Duración: {entrenamiento.duracion}
+                  </span>
+                  <span
+                    data-testid="detalle-calorias-totales"
+                    className="bg-emerald-500/25 border border-emerald-400/50 text-emerald-100 text-xs font-bold px-3 py-0.5 rounded-full"
+                  >
+                    {entrenamiento.caloriasQuemadas} kcal estimadas
+                  </span>
+                </div>
+
+                <h2
+                  className="text-2xl sm:text-3xl font-black m-0"
+                  data-testid="detalle-titulo"
+                >
+                  {entrenamiento.titulo}
+                </h2>
+              </div>
             </div>
 
-            <div>
-              <h2
-                className="text-2xl sm:text-3xl font-black m-0"
-                data-testid="detalle-titulo"
-              >
-                {entrenamiento.titulo}
-              </h2>
-              <p className="text-slate-300 text-sm m-0 mt-2 leading-relaxed">
+            <div className="p-5 sm:p-6">
+              <p className="text-slate-600 text-sm sm:text-base m-0 leading-relaxed">
                 {entrenamiento.descripcion}
               </p>
             </div>
